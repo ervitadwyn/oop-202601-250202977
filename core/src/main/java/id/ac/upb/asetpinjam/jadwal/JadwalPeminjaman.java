@@ -7,6 +7,11 @@ import java.util.Map;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Objects;
+import id.ac.upb.asetpinjam.exception.PeminjamanBentrokException;
+import id.ac.upb.asetpinjam.exception.KuotaHabisException;
+import id.ac.upb.asetpinjam.model.JenisAset;
+import id.ac.upb.asetpinjam.model.StatusPeminjaman;
+
 
 /**
  * Jadwal peminjaman di memori.
@@ -85,6 +90,58 @@ public class JadwalPeminjaman {
      * aktif (status DISETUJUI atau DIPINJAM) dan mengajukan laptop lagi: KuotaHabisException.
      */
     public void ajukan(Peminjaman baru) {
-        throw new UnsupportedOperationException("TODO minggu 9: ajukan");
+
+    // 1. Periksa bentrok jadwal pada aset yang sama.
+    for (Peminjaman lama : daftar) {
+
+        boolean statusAktif =
+                lama.getStatus() == StatusPeminjaman.DIAJUKAN
+                || lama.getStatus() == StatusPeminjaman.DISETUJUI
+                || lama.getStatus() == StatusPeminjaman.DIPINJAM
+                || lama.getStatus() == StatusPeminjaman.TERLAMBAT;
+
+        boolean asetSama = lama.getAset().getKode()
+                .equals(baru.getAset().getKode());
+
+        boolean waktuBentrok =
+                baru.getMulai().isBefore(lama.getSelesai())
+                && baru.getSelesai().isAfter(lama.getMulai());
+
+        if (statusAktif && asetSama && waktuBentrok) {
+            throw new PeminjamanBentrokException(
+                    baru.getAset().getKode());
+        }
     }
+
+    // 2. Periksa kuota jika aset yang diajukan adalah laptop.
+    if (baru.getAset().getJenis() == JenisAset.LAPTOP) {
+
+        int jumlahLaptopAktif = 0;
+
+        for (Peminjaman p : daftar) {
+
+            boolean peminjamSama = p.getPeminjam().id()
+                    .equals(baru.getPeminjam().id());
+
+            boolean laptop = p.getAset().getJenis()
+                    == JenisAset.LAPTOP;
+
+            boolean statusKuotaAktif =
+                    p.getStatus() == StatusPeminjaman.DISETUJUI
+                    || p.getStatus() == StatusPeminjaman.DIPINJAM;
+
+            if (peminjamSama && laptop && statusKuotaAktif) {
+                jumlahLaptopAktif++;
+            }
+        }
+
+        if (jumlahLaptopAktif >= kuotaLaptop) {
+            throw new KuotaHabisException(
+                    baru.getPeminjam().id(), kuotaLaptop);
+        }
+    }
+
+    // 3. Jika semua pemeriksaan lolos, tambahkan peminjaman.
+    daftar.add(baru);
+}
 }
