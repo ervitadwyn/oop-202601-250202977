@@ -10,13 +10,17 @@ import id.ac.upb.asetpinjam.model.Aset;
 public class LayananDenda {
 
     // TODO minggu 10: simpan AturanDenda dalam field final.
+    private final AturanDenda aturanDenda;
 
     /** TODO minggu 10: aturan tidak boleh null (IllegalArgumentException). */
     public LayananDenda(AturanDenda aturan) {
-        throw new UnsupportedOperationException("TODO minggu 10: konstruktor LayananDenda");
+        if (aturan == null) {
+            throw new IllegalArgumentException("Aturan denda tidak boleh null");
+        }
+        this.aturanDenda = aturan;
     }
 
     public long hitung(Aset aset, int hariTerlambat) {
-        throw new UnsupportedOperationException("TODO minggu 10: LayananDenda.hitung");
+        return aturanDenda.hitung(aset, hariTerlambat);
     }
 }

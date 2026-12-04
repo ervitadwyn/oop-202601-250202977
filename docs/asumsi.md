@@ -103,6 +103,20 @@ Format tiap entri:
 - Dampak ke kode: Pemeriksaan kuota laptop hanya menghitung status DISETUJUI dan DIPINJAM milik peminjam yang sama.
 - Tes yang membuktikan: Tes kuota pada JadwalPeminjaman. `core/src/test/java/id/ac/upb/asetpinjam/Minggu09ExceptionTest.java`
 
+## A-15: Pembuatan objek aset melalui factory
+- Pertanyaan: Bagaimana objek aset dibuat berdasarkan jenis aset yang dipilih?
+- Keputusan: Pembuatan objek aset dilakukan melalui AsetFactory.buat() berdasarkan JenisAset. Factory juga memvalidasi jumlah dan nilai argumen yang diberikan. Argumen yang tidak sesuai ditolak menggunakan IllegalArgumentException.
+- Alasan: Memusatkan proses pembuatan objek agar kode pemanggil tidak perlu menentukan sendiri proses pembuatan setiap jenis aset.
+- Dampak ke kode: Class AsetFactory.
+- Tes yang membuktikan: `core/src/test/java/id/ac/upb/asetpinjam/Minggu10PatternTest.java`
+
+## A-16: Injeksi aturan perhitungan denda
+- Pertanyaan: Bagaimana LayananDenda menggunakan aturan perhitungan denda?
+- Keputusan: LayananDenda menerima objek AturanDenda melalui constructor dan menyimpannya sebagai atribut. LayananDenda menolak aturan bernilai null.
+- Alasan: Memisahkan layanan perhitungan denda dari implementasi aturan yang digunakan sehingga aturan dapat diganti tanpa mengubah layanan.
+- Dampak ke kode: Class LayananDenda dan AturanDenda.
+- Tes yang membuktikan: `core/src/test/java/id/ac/upb/asetpinjam/Minggu10PatternTest.java`
+
 ## Aturan ambigu dari docs/aturan-bisnis.md
 
 Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
