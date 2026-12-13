@@ -117,6 +117,13 @@ Format tiap entri:
 - Dampak ke kode: Class LayananDenda dan AturanDenda.
 - Tes yang membuktikan: `core/src/test/java/id/ac/upb/asetpinjam/Minggu10PatternTest.java`
 
+## A-17: Pemetaan hierarki aset ke satu tabel
+- Pertanyaan: Bagaimana hierarki kelas aset disimpan dalam database relasional?
+- Keputusan: Seluruh jenis aset disimpan dalam satu tabel `aset`. Atribut khusus setiap jenis aset disimpan pada kolom masing-masing, sedangkan kolom yang tidak digunakan bernilai null.
+- Alasan: Mengikuti skema database yang telah disediakan dan memudahkan pengelolaan berbagai jenis aset dalam satu tabel.
+- Dampak ke kode: `JdbcAsetDAO` dan `AsetFactory`.
+- Tes yang membuktikan: `Minggu11DaoTest.java`.
+
 ## Aturan ambigu dari docs/aturan-bisnis.md
 
 Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
