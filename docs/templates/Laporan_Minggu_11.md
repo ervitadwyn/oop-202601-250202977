@@ -42,7 +42,7 @@ Bukti pengujian:
 ![Screenshot hasil](Screenshot/Screenshot_tes_Minggu11.png)
 
 Commit GitHub:
--
+https://github.com/ervitadwyn/oop-202601-250202977/commit/830e140
 
 # Keputusan dan Asumsi
 
