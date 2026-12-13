@@ -1,7 +1,5 @@
 # Laporan Singkat Minggu 10 : Design Pattern dan Testing
 
-Gunakan seperlunya. Panjang 1-2 halaman. Bahasa Anda sendiri.
-
 # Tujuan dan ruang lingkup
 Pada minggu ke-10, saya mempelajari dan menerapkan Design Pattern serta Testing pada proyek Aset-Pinjam. Implementasi yang saya lakukan meliputi pembuatan class AsetFactory untuk memusatkan proses pembuatan objek aset berdasarkan jenisnya dan penerapan dependency injection pada class LayananDenda agar aturan perhitungan denda dapat diberikan melalui constructor.
 
@@ -36,7 +34,7 @@ Seluruh pengujian dari minggu 1 sampai minggu 10 berhasil dijalankan.
 Bukti pengujian
 ![Screenshot hasil](Screenshot/Screenshot_tes_Minggu10.png)
 
-Tautan commit: 
+Tautan commit: https://github.com/ervitadwyn/oop-202601-250202977/commit/48c1fcb
 
 Manfaat Testing yang saya Rasakan
 
