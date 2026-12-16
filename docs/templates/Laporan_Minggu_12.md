@@ -52,7 +52,7 @@ Hasil tersebut menunjukkan bahwa proses penambahan, pencarian, penampilan, dan p
 
 ![Pengujian 404 Not Found](Screenshot/Screenshot_Swagger_Minggu12_404.png)
 
-**Tautan commit:** -
+**Tautan commit:** [minggu-12: ringkasan](https://github.com/ervitadwyn/oop-202601-250202977/commit/7bec45c)
 
 # Keputusan dan Asumsi
 
