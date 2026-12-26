@@ -44,7 +44,8 @@ Pada pengujian API, terdapat 13 pengujian yang berhasil, termasuk 7 pengujian kh
 **Bukti hasil pengerjaan:**
 Tangkapan layar terminal yang menunjukkan `BUILD SUCCESS`.
 ![Pengujian](Screenshot/Screenshot_Tes_Minggu13.png)
-Tautan commit: -
+
+Tautan commit: https://github.com/ervitadwyn/oop-202601-250202977/commit/5983f67b3b06cb962c011f27750fef0fcef0166b
 
 # Keputusan dan Asumsi
 
