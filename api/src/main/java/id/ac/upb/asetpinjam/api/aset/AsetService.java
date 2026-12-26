@@ -28,23 +28,21 @@ public class AsetService {
 
         if (permintaan == null) {
             throw new IllegalArgumentException(
-                "Permintaan aset tidak boleh null"
-            );
+                    "Permintaan aset tidak boleh null");
         }
 
-        String kode = permintaan.kode();
-        String nama = permintaan.nama();
-
-        if (repository.cariByKode(kode).isPresent()) {
-            throw new AsetSudahAdaException(kode);
-        }
+        String kode = wajib(permintaan.kode(), "Kode aset");
+        String nama = wajib(permintaan.nama(), "Nama aset");
 
         JenisAset jenis = permintaan.jenis();
 
         if (jenis == null) {
             throw new IllegalArgumentException(
-                "Jenis aset tidak boleh null"
-            );
+                    "Jenis aset tidak boleh null");
+        }
+
+        if (repository.cariByKode(kode).isPresent()) {
+            throw new AsetSudahAdaException(kode);
         }
 
         Aset aset;
@@ -54,42 +52,37 @@ public class AsetService {
             case RUANG:
                 if (permintaan.kapasitas() == null) {
                     throw new IllegalArgumentException(
-                        "Kapasitas ruang tidak boleh null"
-                    );
+                            "Kapasitas ruang tidak boleh null");
                 }
 
                 aset = AsetFactory.buat(
-                    jenis,
-                    kode,
-                    nama,
-                    String.valueOf(permintaan.kapasitas())
-                );
+                        jenis,
+                        kode,
+                        nama,
+                        String.valueOf(permintaan.kapasitas()));
                 break;
 
             case LAPTOP:
                 aset = AsetFactory.buat(
-                    jenis,
-                    kode,
-                    nama,
-                    wajib(permintaan.spesifikasi(), "Spesifikasi"),
-                    wajib(permintaan.nomorInventaris(), "Nomor inventaris")
-                );
+                        jenis,
+                        kode,
+                        nama,
+                        wajib(permintaan.spesifikasi(), "Spesifikasi"),
+                        wajib(permintaan.nomorInventaris(), "Nomor inventaris"));
                 break;
 
             case ALAT_LAB:
                 aset = AsetFactory.buat(
-                    jenis,
-                    kode,
-                    nama,
-                    wajib(permintaan.laboratorium(), "Laboratorium"),
-                    wajib(permintaan.tingkatRisiko(), "Tingkat risiko")
-                );
+                        jenis,
+                        kode,
+                        nama,
+                        wajib(permintaan.laboratorium(), "Laboratorium"),
+                        wajib(permintaan.tingkatRisiko(), "Tingkat risiko"));
                 break;
 
             default:
                 throw new IllegalArgumentException(
-                    "Jenis aset tidak dikenal"
-                );
+                        "Jenis aset tidak dikenal");
         }
 
         repository.simpan(aset);
@@ -100,7 +93,7 @@ public class AsetService {
     public AsetResponse cari(String kode) {
 
         Aset aset = repository.cariByKode(kode)
-            .orElseThrow(() -> new AsetTidakDitemukanException(kode));
+                .orElseThrow(() -> new AsetTidakDitemukanException(kode));
 
         return AsetResponse.dari(aset);
     }
@@ -108,9 +101,9 @@ public class AsetService {
     public List<AsetResponse> semua() {
 
         return repository.semua()
-            .stream()
-            .map(AsetResponse::dari)
-            .toList();
+                .stream()
+                .map(AsetResponse::dari)
+                .toList();
     }
 
     public void hapus(String kode) {
@@ -126,10 +119,9 @@ public class AsetService {
 
         if (nilai == null || nilai.isBlank()) {
             throw new IllegalArgumentException(
-                namaAtribut + " tidak boleh kosong"
-            );
+                    namaAtribut + " tidak boleh kosong");
         }
 
-        return nilai;
+        return nilai.trim();
     }
 }

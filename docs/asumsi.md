@@ -124,6 +124,14 @@ Format tiap entri:
 - Dampak ke kode: `JdbcAsetDAO` dan `AsetFactory`.
 - Tes yang membuktikan: `Minggu11DaoTest.java`.
 
+
+## A-18: Validasi atribut khusus berdasarkan jenis aset
+- Pertanyaan: Bagaimana validasi dilakukan terhadap atribut yang berbeda pada setiap jenis aset?
+- Keputusan: Atribut `kapasitas`, `spesifikasi`, `nomorInventaris`, `laboratorium`, dan `tingkatRisiko` tidak diberi validasi `@NotNull` secara global. Setiap atribut divalidasi berdasarkan jenis aset melalui `AsetService` dan `AsetFactory`.
+- Alasan: Setiap jenis aset memiliki kebutuhan atribut yang berbeda. RUANG membutuhkan kapasitas, LAPTOP membutuhkan spesifikasi dan nomor inventaris, sedangkan ALAT_LAB membutuhkan laboratorium dan tingkat risiko.
+- Dampak ke kode: `AsetRequest`, `AsetService`, dan `AsetFactory`.
+- Tes yang membuktikan:`api/src/test/java/id/ac/upb/asetpinjam/api/Minggu13LanjutanApiTest.java`
+
 ## Aturan ambigu dari docs/aturan-bisnis.md
 
 Salin setiap pertanyaan ambigu (nomor 1 sampai 7) ke sini dan jawab. Contoh:
